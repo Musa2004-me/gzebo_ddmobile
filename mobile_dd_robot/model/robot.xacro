@@ -1,0 +1,176 @@
+<?xml version="1.0"?>
+<robot name="differential_drive_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Robot parameters -->
+  <xacro:property name="wheel_link_radius" value="0.15"/>     <!-- 15 cm radius -->
+  <xacro:property name="wheel_link_length" value="0.05"/>     <!-- 5 cm thickness -->
+  <xacro:property name="caster_link_radius" value="0.1"/>     <!-- caster radius -->
+  <xacro:property name="body_link_x_dim" value="0.6"/>        <!-- body length -->
+  <xacro:property name="body_link_y_dim" value="0.4"/>        <!-- body width -->
+  <xacro:property name="body_link_z_dim" value="0.2"/>        <!-- body height -->
+  <xacro:property name="wheel_mass" value="2.0"/>
+  <xacro:property name="caster_mass" value="1.0"/>
+  <xacro:property name="body_mass" value="10.0"/>
+
+  <!-- Inertia macros -->
+  <xacro:macro name="inertia_cylinder" params="m r h">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+h*h)/12}" iyy="${m*(3*r*r+h*h)/12}" izz="${m*r*r/2}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertia_box" params="m x y z">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}" izz="${m*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Base link -->
+  <link name="body_link">
+    <visual>
+      <origin xyz="0 0 ${wheel_link_radius + body_link_z_dim/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${body_link_x_dim} ${body_link_y_dim} ${body_link_z_dim}"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${wheel_link_radius + body_link_z_dim/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${body_link_x_dim} ${body_link_y_dim} ${body_link_z_dim}"/>
+      </geometry>
+    </collision>
+    <xacro:inertia_box m="${body_mass}" x="${body_link_x_dim}" y="${body_link_y_dim}" z="${body_link_z_dim}"/>
+  </link>
+
+  <!-- Left wheel -->
+  <joint name="wheel1_joint" type="continuous">
+    <parent link="body_link"/>
+    <child link="wheel1_link"/>
+    <origin xyz="0 ${body_link_y_dim/2 + wheel_link_length/2} ${wheel_link_radius}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="wheel1_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${wheel_link_radius}" length="${wheel_link_length}"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${wheel_link_radius}" length="${wheel_link_length}"/>
+      </geometry>
+    </collision>
+    <xacro:inertia_cylinder m="${wheel_mass}" r="${wheel_link_radius}" h="${wheel_link_length}"/>
+  </link>
+
+  <!-- Right wheel -->
+  <joint name="wheel2_joint" type="continuous">
+    <parent link="body_link"/>
+    <child link="wheel2_link"/>
+    <origin xyz="0 -${body_link_y_dim/2 + wheel_link_length/2} ${wheel_link_radius}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="wheel2_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${wheel_link_radius}" length="${wheel_link_length}"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${wheel_link_radius}" length="${wheel_link_length}"/>
+      </geometry>
+    </collision>
+    <xacro:inertia_cylinder m="${wheel_mass}" r="${wheel_link_radius}" h="${wheel_link_length}"/>
+  </link>
+
+  <!-- Caster wheel (fixed) -->
+  <joint name="caster_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="caster_link"/>
+    <origin xyz="${body_link_x_dim/2 - 0.1} 0 ${wheel_link_radius - caster_link_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="${caster_link_radius}"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="${caster_link_radius}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="${caster_mass}"/>
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- Gazebo plugin for diff drive -->
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <namespace>/</namespace>
+      </ros>
+      <left_joint>wheel2_joint</left_joint>
+      <right_joint>wheel1_joint</right_joint>
+      <wheel_separation>${body_link_y_dim + wheel_link_length}</wheel_separation>
+      <wheel_diameter>${2 * wheel_link_radius}</wheel_diameter>
+      <max_wheel_torque>1000</max_wheel_torque>
+      <max_wheel_acceleration>5.0</max_wheel_acceleration>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>body_link</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+  <!-- Colors in Gazebo -->
+  <gazebo reference="body_link">
+    <mu1>0.5</mu1>
+    <mu2>0.5</mu2>
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel1_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel2_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="caster_link">
+    <mu1>0.0001</mu1>
+    <mu2>0.0001</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+</robot>

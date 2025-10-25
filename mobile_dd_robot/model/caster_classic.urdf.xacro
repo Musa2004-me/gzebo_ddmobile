@@ -1,0 +1,455 @@
+<?xml version="1.0"?>
+<robot name="new_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ================= Base Link ================= -->
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00464899670105087 2.73258688908169E-06 0.00908499938424109"
+        rpy="0 0 0" />
+      <mass
+        value="0.741311813775845" />
+      <inertia
+        ixx="0.00149776310480555"
+        ixy="1.31082675027754E-19"
+        ixz="-3.79512351489832E-07"
+        iyy="0.00231534732115626"
+        iyz="1.88570044092507E-20"
+        izz="0.00376739891708952" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 0.35" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="right_wheel">
+    <inertial>
+      <origin
+        xyz="2.13178671243375E-09 -3.22471280719827E-08 -0.00737294168512197"
+        rpy="0 0 0" />
+      <mass
+        value="0.0214042198439821" />
+      <inertia
+        ixx="8.62831873621698E-06"
+        ixy="8.23764621687648E-12"
+        ixz="3.86376244720183E-13"
+        iyy="8.62688082913627E-06"
+        iyz="-9.88894215693618E-12"
+        izz="1.45151853034416E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/right_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="-0.079704 -0.1055 0.01"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_wheel" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="10"
+      velocity="10" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="left_wheel">
+    <inertial>
+      <origin
+        xyz="-2.31010352236272E-08 -2.56904909151645E-08 0.00737294175908547"
+        rpy="0 0 0" />
+      <mass
+        value="0.0214042198400537" />
+      <inertia
+        ixx="8.62774732570867E-06"
+        ixy="-7.03699494006737E-10"
+        ixz="6.51546652217661E-12"
+        iyy="8.6274522381922E-06"
+        iyz="7.50820687792985E-12"
+        izz="1.45151853025382E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/left_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="-0.079704 0.1055 0.01"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_wheel" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="10"
+      velocity="10" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="caster_1">
+    <inertial>
+      <origin
+        xyz="-0.00654845352525923 -0.000208091103513455 -0.0122785870129149"
+        rpy="0 0 0" />
+      <mass
+        value="0.01618236548394" />
+      <inertia
+        ixx="1.28095639737181E-06"
+        ixy="-9.77267564489612E-10"
+        ixz="-2.48052318082804E-07"
+        iyy="1.34725618564924E-06"
+        iyz="-2.45566862777213E-09"
+        izz="1.71845940906857E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.63921568627451 0.666666666666667 0.67843137254902 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="caster_1_joint"
+    type="continuous">
+    <origin
+      xyz="0.060296 -0.04 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="caster_1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="10"
+      velocity="10" />
+  </joint>
+  <link
+    name="caster_wheel_1">
+    <inertial>
+      <origin
+        xyz="-2.62037197495957E-11 -1.04083408558608E-17 -2.77710070911708E-09"
+        rpy="0 0 0" />
+      <mass
+        value="0.00828739992319076" />
+      <inertia
+        ixx="6.39299912774582E-07"
+        ixy="1.45550371063725E-22"
+        ixz="3.50834634007191E-09"
+        iyy="6.39266809275768E-07"
+        iyz="-1.79451622556852E-22"
+        izz="1.01108533248037E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_wheel_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_wheel_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="caster_wheel_1_joint"
+    type="continuous">
+    <origin
+      xyz="-0.015014 -0.00014167 -0.02296"
+      rpy="1.5708 0 0" />
+    <parent
+      link="caster_1" />
+    <child
+      link="caster_wheel_1" />
+    <axis
+      xyz="0.0094352 0 0.99996" />
+    <limit
+      effort="10"
+      velocity="10" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="caster_2">
+    <inertial>
+      <origin
+        xyz="-0.00654845352525915 -0.000208091103513414 -0.0122785870129149"
+        rpy="0 0 0" />
+      <mass
+        value="0.01618236548394" />
+      <inertia
+        ixx="1.28095639737182E-06"
+        ixy="-9.77267564485108E-10"
+        ixz="-2.480523180828E-07"
+        iyy="1.34725618564925E-06"
+        iyz="-2.45566862776921E-09"
+        izz="1.71845940906858E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.63921568627451 0.666666666666667 0.67843137254902 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="caster_2_joint"
+    type="continuous">
+    <origin
+      xyz="0.060296 0.04 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="caster_2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="10"
+      velocity="10" />
+  </joint>
+  <link
+    name="caster_wheel_2">
+    <inertial>
+      <origin
+        xyz="-2.62037475051713E-11 -3.46944695195361E-18 -2.77710070911708E-09"
+        rpy="0 0 0" />
+      <mass
+        value="0.00828739992319076" />
+      <inertia
+        ixx="6.3929991277458E-07"
+        ixy="2.21054040322182E-22"
+        ixz="3.50834634007182E-09"
+        iyy="6.39266809275766E-07"
+        iyz="5.18728007411058E-23"
+        izz="1.01108533248037E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_wheel_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find mobile_dd_robot)/meshes/caster/caster_wheel_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="caster_wheel_2_joint"
+    type="continuous">
+    <origin
+      xyz="-0.015014 -0.00014167 -0.02296"
+      rpy="1.5708 0 0" />
+    <parent
+      link="caster_2" />
+    <child
+      link="caster_wheel_2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="10"
+      velocity="10" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+
+  <!-- ================= Gazebo Visual Materials ================= -->
+  <gazebo reference="base_link">
+    <mu1>0.5</mu1><mu2>0.5</mu2>
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="right_wheel">
+    <mu1>0.5</mu1><mu2>0.5</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="left_wheel">
+    <mu1>0.5</mu1><mu2>0.5</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="caster_1">
+    <mu1>0.001</mu1><mu2>0.001</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo reference="caster_wheel_1">
+    <mu1>0.5</mu1><mu2>0.5</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="caster_2">
+    <mu1>0.001</mu1><mu2>0.001</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo reference="caster_wheel_2">
+    <mu1>0.5</mu1><mu2>0.5</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <!-- ================= Diff Drive Plugin ================= -->
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros><namespace>/</namespace></ros>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.211</wheel_separation>
+      <wheel_diameter>0.066</wheel_diameter>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+    </plugin>
+  </gazebo>
+
+  <!-- ================= Joint State Publisher Plugin ================= -->
+  <gazebo>
+    <plugin name="gazebo_ros_joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+      <update_rate>50</update_rate>
+    </plugin>
+  </gazebo>
+
+</robot>

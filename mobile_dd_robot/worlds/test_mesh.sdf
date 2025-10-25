@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="test_mesh">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>file:///home/musa/gzebo_ddmobile/src/mobile_dd_robot/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
